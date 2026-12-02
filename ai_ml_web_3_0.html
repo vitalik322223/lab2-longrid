@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ и машинное обучение (AI/ML) в образовании в эпоху Web 3.0 — Лонгрид | МГТУ «СТАНКИН»</title>
+  <meta name="description" content="Мультимедийный лонгрид по дисциплине «Интернет-технологии». МГТУ «СТАНКИН», 2026. Буяшкин А.Р., ИДМ-26-07." />
+
+  <!-- Google Fonts: Inter, Manrope, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial typography & custom animations */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .editorial-quote {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Equalizer bars animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      transition: transform 0.2s ease;
+    }
+    .eq-playing .eq-bar {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2n) { animation-duration: 0.7s; animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3n) { animation-duration: 1.1s; animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4n) { animation-duration: 0.6s; animation-delay: 0.1s; }
+    .eq-playing .eq-bar:nth-child(5n) { animation-duration: 0.95s; animation-delay: 0.25s; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.6); }
+
+    /* TOC active state */
+    .toc-link.active {
+      color: #4f46e5;
+      font-weight: 600;
+      border-left-color: #4f46e5;
+      background-color: rgba(79, 70, 229, 0.06);
+    }
+    .dark .toc-link.active {
+      color: #818cf8;
+      border-left-color: #818cf8;
+      background-color: rgba(129, 140, 248, 0.1);
+    }
+
+    /* SVG node pulse */
+    .svg-node {
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.55));
+    }
+
+    /* Anchor scroll margin for sticky header */
+    section[id], div[id], article[id] {
+      scroll-margin-top: 88px;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-slate-200/60 dark:bg-slate-800/60">
+    <div id="reading-progress" class="h-full bg-gradient-to-r from-brand-500 via-purple-500 to-cyan-400 w-0 transition-all duration-100"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          AI
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">МГТУ «СТАНКИН» · 2026</div>
+          <div class="text-sm font-display font-bold text-slate-900 dark:text-white leading-tight">AI/ML &amp; Web 3.0 в образовании</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Jump to Resources -->
+        <a href="#resources" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>Источники</span>
+        </a>
+        <a href="#quiz-section" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>Тест</span>
+        </a>
+
+        <!-- Mobile TOC Toggle -->
+        <button id="mobile-toc-btn" aria-label="Открыть оглавление" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h12M4 18h8"/></svg>
+          <span>Оглавление</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile TOC Drawer -->
+  <div id="mobile-toc-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-toc-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 p-6 overflow-y-auto shadow-2xl border-l border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-display font-bold text-lg text-slate-900 dark:text-white">Оглавление</span>
+        <button id="mobile-toc-close" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav id="mobile-toc-nav" class="space-y-1 text-sm"></nav>
+    </div>
+  </div>
+
+  <!-- HERO SECTION with Interactive Neural Network Canvas -->
+  <section id="top" class="relative overflow-hidden bg-slate-950 text-white min-h-[82vh] flex items-center">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-75"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/60 to-slate-950 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <!-- Metadata Badges -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-6 text-xs font-medium">
+        <span class="px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200">
+          Лабораторная работа №2 · Интернет-технологии
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200">
+          МГТУ «СТАНКИН» · 2026
+        </span>
+        <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200">
+          ⏱ Время чтения: ~8 мин
+        </span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-cyan-200">
+        Искусственный интеллект и машинное обучение (AI/ML) в образовании: школы и университеты в эпоху Web&nbsp;3.0
+      </h1>
+
+      <p class="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
+        Комплексное мультимедийное исследование о том, как синергия децентрализованной архитектуры Web&nbsp;3.0, иммерсивных технологий и адаптивных алгоритмов искусственного интеллекта трансформирует классическую педагогику.
+      </p>
+
+      <!-- Author & Supervisor Info -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400 mb-10 pb-8 border-b border-white/10">
+        <div><span class="text-slate-500">Автор:</span> <strong class="text-slate-200">Буяшкин Арсений Романович</strong></div>
+        <div><span class="text-slate-500">Преподаватель:</span> <strong class="text-slate-200">Снопок К.А.</strong></div>
+        <div><span class="text-slate-500">Группа:</span> <strong class="text-slate-200">ИДМ-26-07</strong></div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#section-1" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5">
+          <span>Начать чтение</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+        <a href="#audio-digest" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm backdrop-blur-sm transition-all hover:-translate-y-0.5">
+          <svg class="w-4 h-4 text-cyan-300" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Слушать аудио-дайджест</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN EDITORIAL LAYOUT: Sticky Sidebar TOC + Article Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-start">
+
+      <!-- Sticky Desktop TOC -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 px-2">
+            Содержание лонгрида
+          </div>
+          <nav id="desktop-toc-nav" class="space-y-0.5 text-[13px] max-h-[70vh] overflow-y-auto pr-1">
+            <!-- Populated via JS to stay synced with mobile TOC -->
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Column -->
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- AUDIO DIGEST WIDGET -->
+        <section id="audio-digest" class="reveal rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-indigo-500/20">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Мультимедиа · Аудио-гид
+              </div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Аудио-дайджест ключевых тезисов</h2>
+            </div>
+
+            <!-- Speed Controls -->
+            <div class="flex items-center gap-1.5 bg-white/10 p-1 rounded-xl self-start sm:self-auto">
+              <button data-rate="1" class="audio-rate-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-500 text-white transition-colors">1x</button>
+              <button data-rate="1.25" class="audio-rate-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors">1.25x</button>
+              <button data-rate="1.5" class="audio-rate-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors">1.5x</button>
+            </div>
+          </div>
+
+          <!-- Controls + Equalizer -->
+          <div class="flex flex-col sm:flex-row items-center gap-5 bg-white/5 border border-white/10 rounded-xl p-4">
+            <div class="flex items-center gap-2">
+              <button id="audio-play-btn" class="w-12 h-12 rounded-full bg-brand-500 hover:bg-brand-400 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 transition-all" aria-label="Воспроизвести или пауза">
+                <svg id="audio-icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="audio-icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button id="audio-stop-btn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition-colors" aria-label="Остановить">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+              </button>
+            </div>
+
+            <!-- Equalizer + Progress -->
+            <div class="flex-1 w-full">
+              <div class="flex items-center justify-between text-xs text-slate-300 mb-2">
+                <span id="audio-status">Готов к воспроизведению (Web Speech API, RU)</span>
+                <span id="audio-step-counter">0 / 4</span>
+              </div>
+              <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-3">
+                <div id="audio-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-brand-400 w-0 transition-all duration-300"></div>
+              </div>
+              <!-- Equalizer Bars -->
+              <div id="audio-equalizer" class="flex items-end gap-1 h-7">
+                <span class="eq-bar w-1.5 h-full bg-cyan-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-brand-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-purple-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-cyan-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-brand-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-purple-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-cyan-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-brand-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-purple-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-cyan-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-brand-400/80 rounded-full"></span>
+                <span class="eq-bar w-1.5 h-full bg-purple-400/80 rounded-full"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transcript Preview -->
+          <div id="audio-transcript" class="mt-4 text-sm text-indigo-100/90 leading-relaxed bg-black/20 rounded-xl p-4 border border-white/5">
+            Нажмите <strong>Play</strong>, чтобы прослушать краткий голосовой обзор всех четырёх разделов исследования.
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- РАЗДЕЛ 1. ВВЕДЕНИЕ -->
+        <!-- ======================================================= -->
+        <section id="section-1" class="reveal space-y-10">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Раздел 01</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">Введение</h2>
+          </div>
+
+          <!-- 1.1 -->
+          <article id="section-1-1" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">1.1 Современное состояние развития инфокоммуникационных технологий</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Современный этап развития человечества неразрывно связан с глобальной информатизацией всех сфер общественной жизни. Инфокоммуникационные технологии (ИКТ) и Интернет-технологии (ИТ) выступают не просто инструментами автоматизации рутинных процессов, но и фундаментальными драйверами социально-экономического прогресса. В технологическом контексте наблюдается устойчивый переход от разрозненных локальных вычислительных систем к глобальным распределённым сетям, облачным инфраструктурам и периферийным вычислениям (<strong>Edge Computing</strong>).
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В социальном контексте ИТ радикально изменили паттерны межличностной коммуникации, модели потребления информации, способы ведения бизнеса и форматы получения образования. Пандемия COVID-19 стала мощным катализатором этих процессов, вынудив общество в кратчайшие сроки адаптироваться к удалённому взаимодействию, что, в свою очередь, привело к взрывному росту рынка видеоконференцсвязи, сервисов совместной работы и электронной коммерции.
+            </p>
+          </article>
+
+          <!-- 1.2 -->
+          <article id="section-1-2" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">1.2 Цифровая экономика и тренд на цифровизацию</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Ключевым понятием современности является <strong>«Цифровая экономика» (Digital Economy)</strong> — система экономических, социальных и культурных отношений, основанных на использовании цифровых ИКТ. В отличие от традиционной экономики, где основным ресурсом выступали материальные блага, в цифровой экономике главным активом становятся <strong>данные (Data)</strong>.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В настоящее время наблюдается устойчивый тренд на тотальную цифровизацию всех критически важных процессов: государственного управления (электронное правительство, сервисы госуслуг), финансового сектора (финтех, цифровые валюты центральных банков), здравоохранения (электронные медицинские карты, телемедицина), логистики (отслеживание цепочек поставок) и образования. Роль ИТ в этих процессах заключается в обеспечении надёжной инфраструктуры для сбора, обработки, безопасного хранения и сверхбыстрой передачи огромных массивов данных (<strong>Big Data</strong>).
+            </p>
+          </article>
+
+          <!-- 1.3 + Interactive Industry 4.0 Cards -->
+          <article id="section-1-3" class="space-y-5">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">1.3 Концепция «Индустрия 4.0»</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Логичным продолжением процессов цифровизации в производственном секторе стала концепция <strong>«Индустрия 4.0»</strong> (Четвёртая промышленная революция). Данная парадигма подразумевает трансформацию традиционных производственных предприятий в интеллектуальные фабрики (<strong>Smart Factories</strong>) за счёт массового внедрения киберфизических систем (CPS), автоматизации и обмена данными в режиме реального времени. Нажмите на любую карточку ниже, чтобы раскрыть детали:
+            </p>
+
+            <!-- 4 Interactive Pillar Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="pillar-card cursor-pointer rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm transition-all" onclick="togglePillar(this)">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">01</span>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white">Промышленный IoT (IIoT)</h4>
+                  </div>
+                  <span class="pillar-arrow text-slate-400 transition-transform">▼</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Сети датчиков и исполнительных устройств на производстве.</p>
+                <div class="pillar-detail hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Обеспечивает непрерывный сбор телеметрии о температуре, вибрации, нагрузке и состоянии станков в реальном времени, передавая данные в облачные и периферийные системы аналитики.
+                </div>
+              </div>
+
+              <div class="pillar-card cursor-pointer rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm transition-all" onclick="togglePillar(this)">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">02</span>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white">Цифровые двойники</h4>
+                  </div>
+                  <span class="pillar-arrow text-slate-400 transition-transform">▼</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Виртуальные копии физических объектов и процессов.</p>
+                <div class="pillar-detail hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Digital Twins позволяют моделировать работу оборудования в экстремальных режимах, прогнозировать поломки (предиктивное обслуживание) и оптимизировать техпроцессы без риска остановки реального цеха.
+                </div>
+              </div>
+
+              <div class="pillar-card cursor-pointer rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm transition-all" onclick="togglePillar(this)">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">03</span>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white">Аддитивные технологии</h4>
+                  </div>
+                  <span class="pillar-arrow text-slate-400 transition-transform">▼</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">3D-печать деталей сложной геометрии.</p>
+                <div class="pillar-detail hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Позволяет создавать прототипы и серийные изделия из полимеров, композитов и металлов методом послойного синтеза без традиционной механической обработки, сокращая отходы и время вывода продукта на рынок.
+                </div>
+              </div>
+
+              <div class="pillar-card cursor-pointer rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm transition-all" onclick="togglePillar(this)">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">04</span>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white">Робототехника и зрение</h4>
+                  </div>
+                  <span class="pillar-arrow text-slate-400 transition-transform">▼</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Автономные роботы и машинное зрение.</p>
+                <div class="pillar-detail hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Коллаборативные роботы и нейросетевые системы компьютерного зрения обеспечивают высокоточный автоматический контроль качества продукции, выявляя микродефекты быстрее и надёжнее человека.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.4 + Interactive Web Evolution Tabs -->
+          <article id="section-1-4" class="space-y-5">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">1.4 Эволюция интернета: концепция «Web 3.0»</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В основе архитектуры будущего интернета лежит концепция <strong>«Web 3.0»</strong>. Чтобы понять её значение, необходимо проследить эволюцию сети от статических страниц к децентрализованным экосистемам, где пользователи возвращают себе контроль над личными данными и цифровой идентичностью.
+            </p>
+
+            <!-- Interactive Web 1.0 / 2.0 / 3.0 Tabs -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+              <div class="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60" role="tablist">
+                <button class="web-tab flex-1 py-3.5 px-4 text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-brand-600 transition-colors" data-tab="web1">
+                  Web 1.0 <span class="hidden sm:inline font-normal">(Read-Only)</span>
+                </button>
+                <button class="web-tab flex-1 py-3.5 px-4 text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-brand-600 transition-colors" data-tab="web2">
+                  Web 2.0 <span class="hidden sm:inline font-normal">(Read-Write)</span>
+                </button>
+                <button class="web-tab active flex-1 py-3.5 px-4 text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 border-b-2 border-brand-600 dark:border-brand-400 bg-white dark:bg-slate-900 transition-colors" data-tab="web3">
+                  Web 3.0 <span class="hidden sm:inline font-normal">(Read-Write-Own)</span>
+                </button>
+              </div>
+
+              <div class="p-6">
+                <div id="tab-web1" class="web-tab-panel hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-semibold">1990–2004 · Статический веб</span>
+                    <span class="text-xs font-mono text-slate-400">HTML / HTTP</span>
+                  </div>
+                  <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Сеть статических веб-страниц, где пользователи выступали исключительно потребителями информации (<strong>«read-only»</strong>). Контент создавался ограниченным кругом веб-мастеров, интерактивность была минимальной.
+                  </p>
+                </div>
+
+                <div id="tab-web2" class="web-tab-panel hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-semibold">2004–н.в. · Социальный и мобильный веб</span>
+                    <span class="text-xs font-mono text-slate-400">SaaS / Big Tech</span>
+                  </div>
+                  <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Эпоха социальных сетей и пользовательского контента (<strong>«read-write»</strong>). Однако контроль над данными, алгоритмами выдачи информации и монетизацией оказался сосредоточен в руках нескольких крупных ИТ-корпораций (Big Tech).
+                  </p>
+                </div>
+
+                <div id="tab-web3" class="web-tab-panel space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-xs font-semibold">Будущее сети · Децентрализованный и умный веб</span>
+                    <span class="text-xs font-mono text-slate-400">AI + Blockchain + Semantic Web</span>
+                  </div>
+                  <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Парадигма <strong>«read-write-own»</strong> решает проблему монополизации через переход к децентрализованной архитектуре. Ключевые тренды: блокчейн, смарт-контракты, DAO, метавселенные, NFT, Семантическая паутина и повсеместное внедрение систем ИИ (подробнее см. в <a href="#section-2" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50 hover:decoration-brand-500">Разделе 2</a>).
+                  </p>
+                </div>
+
+                <!-- Compact Comparison Table -->
+                <div class="mt-6 overflow-x-auto">
+                  <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                        <th class="py-2 pr-3 font-semibold">Критерий</th>
+                        <th class="py-2 px-3 font-semibold">Web 1.0</th>
+                        <th class="py-2 px-3 font-semibold">Web 2.0</th>
+                        <th class="py-2 pl-3 font-semibold text-brand-600 dark:text-brand-400">Web 3.0</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70 text-slate-700 dark:text-slate-300">
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium">Роль пользователя</td>
+                        <td class="py-2.5 px-3">Читатель</td>
+                        <td class="py-2.5 px-3">Создатель контента</td>
+                        <td class="py-2.5 pl-3 font-semibold text-brand-600 dark:text-brand-400">Владелец данных</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium">Архитектура</td>
+                        <td class="py-2.5 px-3">Статические серверы</td>
+                        <td class="py-2.5 px-3">Централизованные облака</td>
+                        <td class="py-2.5 pl-3 font-semibold text-brand-600 dark:text-brand-400">Децентрализованная (P2P)</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium">Роль ИИ</td>
+                        <td class="py-2.5 px-3">Отсутствует</td>
+                        <td class="py-2.5 px-3">Таргетинг, «чёрный ящик»</td>
+                        <td class="py-2.5 pl-3 font-semibold text-brand-600 dark:text-brand-400">Семантика, автономные агенты</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- РАЗДЕЛ 2. AI/ML В WEB 3.0 -->
+        <!-- ======================================================= -->
+        <section id="section-2" class="reveal space-y-10">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Раздел 02</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">
+              Искусственный интеллект и машинное обучение (AI/ML) в концепции «Web&nbsp;3.0»
+            </h2>
+          </div>
+
+          <!-- 2.1 + Interactive SVG Architecture Diagram -->
+          <article id="section-2-1" class="space-y-5">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">2.1 Обзор технологических трендов Web 3.0</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Как было отмечено в <a href="#section-1-4" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50 hover:decoration-brand-500">Разделе 1.4</a>, концепция Web&nbsp;3.0 базируется на синергии передовых технологий. Децентрализованные сети и блокчейн обеспечивают прозрачность транзакций без доверенной третьей стороны. Облачные и граничные вычисления (<strong>Fog/Edge computing</strong>) распределяют вычислительную нагрузку ближе к пользователю. Технологии VR, AR и MR создают иммерсивный опыт в метавселенных, а токенизация закрепляет право собственности на цифровые активы. Однако связующим звеном, <strong>«мозгом»</strong> новой архитектуры, является Искусственный интеллект и машинное обучение (AI/ML).
+            </p>
+
+            <!-- Interactive SVG Architecture Diagram -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Интерактивная схема: Роль AI/ML в экосистеме Web 3.0</h4>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Наведите или нажмите на любой узел</span>
+              </div>
+
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 720 340" class="w-full h-auto min-w-[520px]" role="img" aria-label="Схема роли AI/ML в Web 3.0">
+                  <defs>
+                    <linearGradient id="gradCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4f46e5" />
+                      <stop offset="100%" stop-color="#9333ea" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Connection Lines -->
+                  <g stroke="#6366f1" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5">
+                    <line x1="360" y1="170" x2="130" y2="75" />
+                    <line x1="360" y1="170" x2="590" y2="75" />
+                    <line x1="360" y1="170" x2="130" y2="265" />
+                    <line x1="360" y1="170" x2="590" y2="265" />
+                    <line x1="360" y1="170" x2="360" y2="42" />
+                  </g>
+
+                  <!-- Node: Blockchain (Top) -->
+                  <g class="svg-node" data-node="blockchain" tabindex="0">
+                    <rect x="275" y="14" width="170" height="44" rx="12" class="fill-indigo-50 dark:fill-slate-800 stroke-indigo-400" stroke-width="1.5" />
+                    <text x="360" y="41" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">Блокчейн и dApps</text>
+                  </g>
+
+                  <!-- Node: Smart Contracts (Top Left) -->
+                  <g class="svg-node" data-node="contracts" tabindex="0">
+                    <rect x="30" y="52" width="195" height="48" rx="12" class="fill-purple-50 dark:fill-slate-800 stroke-purple-400" stroke-width="1.5" />
+                    <text x="127" y="81" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">Intelligent Smart Contracts</text>
+                  </g>
+
+                  <!-- Node: Generative AI (Top Right) -->
+                  <g class="svg-node" data-node="genai" tabindex="0">
+                    <rect x="495" y="52" width="195" height="48" rx="12" class="fill-cyan-50 dark:fill-slate-800 stroke-cyan-400" stroke-width="1.5" />
+                    <text x="592" y="81" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">Генеративный ИИ и NPC</text>
+                  </g>
+
+                  <!-- Node: Semantic Web (Bottom Left) -->
+                  <g class="svg-node" data-node="semantic" tabindex="0">
+                    <rect x="30" y="242" width="195" height="48" rx="12" class="fill-emerald-50 dark:fill-slate-800 stroke-emerald-400" stroke-width="1.5" />
+                    <text x="127" y="271" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">Семантическая паутина</text>
+                  </g>
+
+                  <!-- Node: Security (Bottom Right) -->
+                  <g class="svg-node" data-node="security" tabindex="0">
+                    <rect x="495" y="242" width="195" height="48" rx="12" class="fill-rose-50 dark:fill-slate-800 stroke-rose-400" stroke-width="1.5" />
+                    <text x="592" y="271" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">Кибербезопасность и аудит</text>
+                  </g>
+
+                  <!-- Central Brain Node -->
+                  <g class="svg-node" data-node="core" tabindex="0">
+                    <circle cx="360" cy="170" r="56" fill="url(#gradCenter)" />
+                    <text x="360" y="165" text-anchor="middle" fill="#ffffff" class="text-sm font-extrabold">AI / ML</text>
+                    <text x="360" y="184" text-anchor="middle" fill="#e0e7ff" class="text-[11px]">«Мозг» Web 3.0</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Dynamic Node Description Box -->
+              <div id="svg-info-box" class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 transition-all">
+                <strong class="text-brand-600 dark:text-brand-400">AI/ML как «мозг» Web 3.0:</strong> обрабатывает колоссальные объёмы распределённых данных, превращая децентрализованную инфраструктуру в адаптивную, самообучающуюся интеллектуальную среду.
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.2 + Accordion -->
+          <article id="section-2-2" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">2.2 Роль AI/ML в децентрализованных системах Web 3.0</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В эпоху Web&nbsp;2.0 алгоритмы машинного обучения использовались преимущественно централизованными корпорациями для профилирования пользователей, таргетированной рекламы и удержания внимания. Эти алгоритмы часто работали как «чёрные ящики», а данные для их обучения собирались без явного согласия пользователей.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В Web&nbsp;3.0 ИИ становится фундаментальным инструментом для обработки и структурирования распределённых данных. Машинное обучение позволяет создавать децентрализованные приложения (<strong>dApps</strong>), функционирующие автономно без центрального администратора. Особое значение приобретает интеграция ИИ со смарт-контрактами (<strong>Intelligent Smart Contracts</strong>).
+            </p>
+
+            <!-- Accordion 1 -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+              <button class="accordion-btn w-full flex items-center justify-between p-4 text-left font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors" onclick="toggleAccordion(this)">
+                <span>💡 Чем обычные смарт-контракты отличаются от Intelligent Smart Contracts?</span>
+                <span class="accordion-icon text-brand-500 transition-transform text-lg">+</span>
+              </button>
+              <div class="accordion-body hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+                Обычные смарт-контракты выполняют строго детерминированную логику «если-то» (if-then) и не способны адаптироваться к непредсказуемым внешним условиям. <strong>Intelligent Smart Contracts</strong> интегрируют модели машинного обучения, что позволяет им анализировать сложные внешние данные (через оракулы), оценивать риски, прогнозировать рыночные или учебные события и самообучаться.
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.3 + Embedded Video 1 (3Blue1Brown) -->
+          <article id="section-2-3" class="space-y-5">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">2.3 Генеративный искусственный интеллект и создание контента</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Огромный скачок в развитии получил <strong>Генеративный ИИ (Generative AI)</strong> на базе больших языковых моделей (LLM) и диффузионных нейросетей (см. актуальные тренды в <a href="https://aiindex.stanford.edu/report/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">Stanford HAI AI Index Report ↗</a>). В контексте Web&nbsp;3.0 и метавселенных генеративный ИИ радикально меняет парадигму создания пользовательского контента (UGC): нейросети по текстовому промпту генерируют 3D-модели, элементы ландшафта, текстуры, музыку и программный код.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Это значительно снижает порог входа, позволяя каждому пользователю стать архитектором виртуальных миров. Кроме того, ИИ используется для создания автономных неигровых персонажей (<strong>NPC</strong>) с глубокой проработкой диалогов и уникальными поведенческими паттернами.
+            </p>
+
+            <!-- Video Block 1 -->
+            <figure class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="relative w-full aspect-video bg-slate-900">
+                <iframe
+                  class="absolute inset-0 w-full h-full"
+                  src="https://www.youtube.com/embed/aircAruvnKk"
+                  title="3Blue1Brown — But what is a neural network?"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <figcaption class="p-4 sm:p-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <strong class="text-slate-900 dark:text-white">Видео: 3Blue1Brown — «But what is a neural network?»</strong><br />
+                  Наглядное визуальное объяснение архитектуры многослойных нейронных сетей и принципов глубокого обучения.
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs">19:13 · YouTube</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- 2.4 -->
+          <article id="section-2-4" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">2.4 Семантическая паутина (Semantic Web)</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Одним из основополагающих элементов Web&nbsp;3.0, концепцию которого ещё в 1999 году предложил создатель Всемирной паутины Тим Бернерс-Ли, является <strong>Семантическая паутина</strong> (подробнее в стандартах <a href="https://www.w3.org/standards/semanticweb/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">W3C Semantic Web ↗</a>). Её суть — сделать информацию в интернете понятной не только человеку, но и машине.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Алгоритмы обработки естественного языка (<strong>NLP</strong>) и онтологический инжиниринг учатся понимать не просто набор ключевых слов, а глубинный контекст, смысл и логические связи между объектами. Это позволяет интеллектуальным агентам самостоятельно искать, структурировать и анализировать данные, выполняя сложные поручения пользователей.
+            </p>
+          </article>
+
+          <!-- 2.5 -->
+          <article id="section-2-5" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">2.5 Обеспечение безопасности с помощью ИИ</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              В децентрализованных системах ответственность за безопасность часто ложится на самих пользователей. Алгоритмы машинного обучения в режиме реального времени анализируют миллионы транзакций в блокчейн-сетях, выявляя аномальные паттерны, характерные для мошеннических схем (отмывание средств, фишинговые атаки). Кроме того, ИИ применяется для автоматизированного аудита кода смарт-контрактов на предмет уязвимостей до их развёртывания в основной сети, предотвращая многомиллионные взломы.
+            </p>
+          </article>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- РАЗДЕЛ 3. ОБУЧЕНИЕ В ЭПОХУ WEB 3.0 -->
+        <!-- ======================================================= -->
+        <section id="section-3" class="reveal space-y-10">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Раздел 03</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">
+              Обучение (школы и университеты) в эпоху Web&nbsp;3.0
+            </h2>
+          </div>
+
+          <!-- 3.1 -->
+          <article id="section-3-1" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">3.1 Текущее состояние цифровизации образовательной отрасли</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Образовательная отрасль (школы, вузы, EdTech-платформы) традиционно считается одной из наиболее консервативных сфер, однако сегодня она переживает глубокую трансформацию. Текущий этап характеризуется массовым внедрением систем управления обучением (<strong>LMS</strong>: Moodle, Canvas, Blackboard), электронных дневников, сервисов ВКС и платформ массовых открытых онлайн-курсов (<strong>MOOC</strong>).
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Тем не менее эти инструменты относятся преимущественно к эпохе Web&nbsp;2.0: данные централизованы, образовательный процесс остаётся стандартизированным («один размер подходит всем»), а вовлечённость студентов в дистанционном формате часто снижается. Концепция Web&nbsp;3.0 в синергии с ИИ предлагает фундаментально иные подходы (см. также практические кейсы в <a href="#resources" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">разделе источников</a>).
+            </p>
+          </article>
+
+          <!-- 3.2 -->
+          <article id="section-3-2" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">3.2 Иммерсивные технологии (VR/AR) и Метавселенные в образовании</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Вместо пассивного чтения текстов или просмотра лекций на плоском экране студенты с помощью гарнитур виртуальной (VR) или дополненной (AR) реальности получают возможность физически погружаться в изучаемый материал. В виртуальных кампусах студенты из разных стран совместно работают над проектами в виде аватаров.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+              <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                <div class="text-2xl mb-2">⚗️</div>
+                <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">VR-лаборатории</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Безопасные опыты по химии и изучение устройства ядерного реактора без затрат на реагенты.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50">
+                <div class="text-2xl mb-2">🩺</div>
+                <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Медицинские 3D-тренажёры</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Отработка хирургических навыков на детализированных виртуальных моделях человеческого тела.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-100 dark:border-cyan-900/50">
+                <div class="text-2xl mb-2">🏛️</div>
+                <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Исторические реконструкции</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Интерактивные «экскурсии» по воссозданным древним городам, многократно повышающие усвоение материала.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.3 + Accordion 2 -->
+          <article id="section-3-3" class="space-y-4">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">3.3 Блокчейн и децентрализация в управлении обучением</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Технологии распределённых реестров решают проблему верификации образовательных документов (как, например, в инициативе <a href="https://digitalcredentials.mit.edu/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">MIT Digital Credentials Consortium ↗</a>). Дипломы и сертификаты выпускаются в виде NFT или записываются в публичный блокчейн: их невозможно подделать или потерять, а работодатель в любой точке мира может проверить подлинность компетенций за секунду.
+            </p>
+
+            <!-- Accordion 2 -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+              <button class="accordion-btn w-full flex items-center justify-between p-4 text-left font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors" onclick="toggleAccordion(this)">
+                <span>🏛️ Как работает DAO (Децентрализованная автономная организация) в университете?</span>
+                <span class="accordion-icon text-brand-500 transition-transform text-lg">+</span>
+              </button>
+              <div class="accordion-body hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+                Концепция DAO позволяет преподавателям, студентам, выпускникам и инвесторам прозрачно, посредством токенов управления (governance tokens), голосовать за обновление учебных планов, распределение исследовательских грантов или выборы руководства. Все решения фиксируются в блокчейне, делая академическую среду демократичной и подотчётной.
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.4 + Interactive Chart + Adaptive Learning Simulator -->
+          <article id="section-3-4" class="space-y-6">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">3.4 ИИ как главный драйвер трансформации образования</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Наибольшее революционное влияние на образование оказывают технологии AI/ML (см. рекомендации <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">UNESCO по генеративному ИИ в образовании ↗</a>). ИИ решает главную проблему традиционной школы — невозможность обеспечить индивидуальный подход к каждому ученику в классе из 30 человек.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              <strong>Адаптивные образовательные платформы (Adaptive Learning Systems)</strong> непрерывно анализируют цифровой след студента: время чтения абзаца, правильность ответов, типичные ошибки, скорость реакции. На основе этих данных ИИ в реальном времени подстраивает сложность материала, формат подачи и темп, формируя для каждого ученика его личный, идеальный учебник.
+            </p>
+
+            <!-- Interactive Chart: Key Effects of AI & Web 3.0 in Education -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                  <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Ключевые эффекты внедрения AI и Web 3.0 в образовании</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Оценочный индекс трансформационного влияния (по шкале 0–100%)</p>
+                </div>
+                <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+                  <button class="chart-mode-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm" data-mode="web3">Web 3.0 + AI</button>
+                  <button class="chart-mode-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400" data-mode="web2">Традиционная LMS</button>
+                </div>
+              </div>
+
+              <div id="effects-chart" class="space-y-4">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Interactive Simulator: Adaptive AI Learning Trajectory -->
+            <div class="rounded-2xl bg-gradient-to-br from-brand-50 to-purple-50 dark:from-slate-900 dark:to-indigo-950/40 border border-brand-200/70 dark:border-indigo-800/60 p-6 shadow-sm">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
+                <span>🧪 Интерактивный симулятор</span>
+              </div>
+              <h4 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Как работает адаптивная траектория ИИ</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
+                Выберите профиль студента, чтобы увидеть, как система Adaptive Learning перестраивает формат подачи темы <em>«Принцип работы нейронных сетей»</em>:
+              </p>
+
+              <!-- Profile Selector Buttons -->
+              <div class="flex flex-wrap gap-2.5 mb-5">
+                <button class="sim-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-md shadow-brand-600/20 transition-all" data-profile="visual">
+                  🎨 Профиль: «Визуал»
+                </button>
+                <button class="sim-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all" data-profile="practical">
+                  ⚙️ Профиль: «Практик»
+                </button>
+                <button class="sim-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all" data-profile="lagging">
+                  🧭 Профиль: «Отстающий по теме»
+                </button>
+              </div>
+
+              <!-- Dynamic Output Card -->
+              <div id="sim-output" class="rounded-xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 space-y-3 transition-all">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.5 + Embedded Video 2 (Sal Khan TED) -->
+          <article id="section-3-5" class="space-y-5">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">3.5 ИИ-ассистенты, автоматизация рутины и предиктивная аналитика</h3>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Огромный потенциал ИИ заключается в трансформации роли преподавателя. Интеллектуальные системы автоматической проверки на базе NLP оценивают не только тесты, но и эссе, рефераты и программный код на семантическое соответствие, логику аргументов и наличие плагиата. Это высвобождает время учителя для менторской работы, проектной деятельности и эмоциональной поддержки учеников.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              Интеллектуальные тьюторы (<strong>AI Tutors</strong>, такие как <a href="https://www.khanmigo.ai/" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline decoration-brand-400/50">Khanmigo от Khan Academy ↗</a>) круглосуточно сопровождают студента, терпеливо объясняя сложные темы разными словами. Параллельно алгоритмы <strong>предиктивной аналитики (Predictive Analytics)</strong> заранее выявляют студентов в зоне риска академической неуспеваемости (<em>dropout risk</em>) по оценкам, посещаемости и активности в LMS, позволяя кураторам вовремя оказать помощь.
+            </p>
+
+            <!-- Video Block 2 -->
+            <figure class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="relative w-full aspect-video bg-slate-900">
+                <iframe
+                  class="absolute inset-0 w-full h-full"
+                  src="https://www.youtube.com/embed/hJP5GqnTrNo"
+                  title="Sal Khan (TED) — How AI Could Save (Not Destroy) Education"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              <figcaption class="p-4 sm:p-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <strong class="text-slate-900 dark:text-white">Видео: Sal Khan (TED) — «How AI Could Save (Not Destroy) Education»</strong><br />
+                  Основатель Khan Academy объясняет, как персональные ИИ-тьюторы могут обеспечить каждого ученика индивидуальным наставником.
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs">15:24 · TED</span>
+              </figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- ИНТЕРАКТИВНЫЙ МИНИ-ТЕСТ (САМОПРОВЕРКА) -->
+        <!-- ======================================================= -->
+        <section id="quiz-section" class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Интерактив · Самопроверка</span>
+              <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">Проверьте свои знания по лонгриду</h2>
+            </div>
+            <div id="quiz-score-badge" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 self-start sm:self-auto">
+              Счёт: 0 / 4
+            </div>
+          </div>
+
+          <div id="quiz-container" class="space-y-6">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- РАЗДЕЛ 4. ЗАКЛЮЧЕНИЕ И ВЫВОДЫ -->
+        <!-- ======================================================= -->
+        <section id="section-4" class="reveal space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Раздел 04</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">Заключение и основные выводы</h2>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            В ходе исследования было проанализировано современное состояние инфокоммуникационных технологий — от Цифровой экономики и «Индустрии 4.0» до децентрализованной архитектуры Web&nbsp;3.0. Продемонстрировано, что именно искусственный интеллект и машинное обучение (AI/ML) выступают связующим звеном, превращающим Web&nbsp;3.0 из децентрализованной базы данных в адаптивную, самообучающуюся интеллектуальную среду.
+          </p>
+
+          <!-- Editorial Pull Quote -->
+          <blockquote class="editorial-quote italic text-xl sm:text-2xl text-slate-900 dark:text-indigo-100 border-l-4 border-brand-500 pl-6 py-2 my-6 bg-brand-50/40 dark:bg-brand-950/20 rounded-r-xl">
+            «Среди всего спектра передовых ИТ именно технологии Искусственного интеллекта и машинного обучения окажут наибольшее трансформационное влияние на образование, решая фундаментальную проблему классической педагогики — проблему стандартизации обучения».
+          </blockquote>
+
+          <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            Только интеллектуальные алгоритмы способны обеспечить подлинную персонализацию образовательных траекторий в массовом масштабе, выступая в роли неутомимого персонального тьютора для каждого студента. Кроме того, ИИ критически необходим для снижения рутинной нагрузки на преподавательский состав, возвращая профессии учителя её истинное предназначение — творческое наставничество. В синергии с VR/AR, блокчейн-верификацией и DAO искусственный интеллект становится фундаментом открытой, эффективной и инклюзивной среды непрерывного обучения (<strong>Life-long learning</strong>) цифровой экономики будущего.
+          </p>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- СТОРОННИЕ РЕСУРСЫ (С ФИЛЬТРАЦИЕЙ) -->
+        <!-- ======================================================= -->
+        <section id="resources" class="reveal space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">База знаний</span>
+            <h2 class="font-display font-extrabold text-3xl text-slate-900 dark:text-white mt-1">Исследования, экспертные статьи и кейсы</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button class="res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-colors" data-filter="all">Все (10)</button>
+            <button class="res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors" data-filter="research">Исследования (3)</button>
+            <button class="res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors" data-filter="articles">Экспертные статьи (3)</button>
+            <button class="res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors" data-filter="cases">Практические кейсы (4)</button>
+          </div>
+
+          <!-- Resources Grid -->
+          <div id="resources-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Наверх" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:-translate-y-1">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-slate-600 dark:text-slate-400">
+      <div class="space-y-1">
+        <div class="font-display font-bold text-slate-900 dark:text-white">ФГБОУ ВО «МГТУ «СТАНКИН» · 2026</div>
+        <div>Институт информационных технологий · Кафедра информационных систем</div>
+        <div>Направление подготовки: 09.04.01 «Информатика и вычислительная техника»</div>
+      </div>
+      <div class="space-y-1 md:text-right">
+        <div>Выполнил: <strong class="text-slate-900 dark:text-white">Буяшкин Арсений Романович</strong> (гр. ИДМ-26-07)</div>
+        <div>Проверил: <strong class="text-slate-900 dark:text-white">Снопок К.А.</strong></div>
+        <div class="text-xs text-slate-400">Лабораторная работа №2 · «Интернет-технологии»</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================= -->
+  <!-- JAVASCRIPT LOGIC -->
+  <!-- ======================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 1. THEME TOGGLE (Light / Dark) */
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const savedTheme = localStorage.getItem('longread-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      }
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('longread-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      /* 2. READING PROGRESS BAR & BACK TO TOP */
+      const progressBar = document.getElementById('reading-progress');
+      const backToTopBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+
+        if (scrollTop > 500) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* 3. TOC GENERATION & SCROLLSPY */
+      const tocItems = [
+        { id: 'audio-digest', label: '🎧 Аудио-дайджест', sub: false },
+        { id: 'section-1', label: '1. Введение', sub: false },
+        { id: 'section-1-1', label: '1.1 Развитие ИКТ', sub: true },
+        { id: 'section-1-2', label: '1.2 Цифровая экономика', sub: true },
+        { id: 'section-1-3', label: '1.3 Индустрия 4.0', sub: true },
+        { id: 'section-1-4', label: '1.4 Эволюция Web 3.0', sub: true },
+        { id: 'section-2', label: '2. AI/ML в Web 3.0', sub: false },
+        { id: 'section-2-1', label: '2.1 Тренды Web 3.0', sub: true },
+        { id: 'section-2-2', label: '2.2 Децентрализация и ИИ', sub: true },
+        { id: 'section-2-3', label: '2.3 Генеративный ИИ', sub: true },
+        { id: 'section-2-4', label: '2.4 Семантическая паутина', sub: true },
+        { id: 'section-2-5', label: '2.5 Безопасность и аудит', sub: true },
+        { id: 'section-3', label: '3. Образование и Web 3.0', sub: false },
+        { id: 'section-3-1', label: '3.1 Текущее состояние', sub: true },
+        { id: 'section-3-2', label: '3.2 VR/AR и Метавселенные', sub: true },
+        { id: 'section-3-3', label: '3.3 Блокчейн и DAO', sub: true },
+        { id: 'section-3-4', label: '3.4 Адаптивное обучение', sub: true },
+        { id: 'section-3-5', label: '3.5 ИИ-тьюторы и аналитика', sub: true },
+        { id: 'quiz-section', label: '✅ Мини-тест', sub: false },
+        { id: 'section-4', label: '4. Заключение и выводы', sub: false },
+        { id: 'resources', label: '📚 Источники и кейсы', sub: false }
+      ];
+
+      const desktopToc = document.getElementById('desktop-toc-nav');
+      const mobileToc = document.getElementById('mobile-toc-nav');
+      const mobileDrawer = document.getElementById('mobile-toc-drawer');
+
+      tocItems.forEach(item => {
+        const cls = item.sub
+          ? 'toc-link block pl-5 pr-2 py-1.5 border-l-2 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-r-lg transition-colors'
+          : 'toc-link block pl-2.5 pr-2 py-1.5 mt-1 border-l-2 border-transparent font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 rounded-r-lg transition-colors';
+
+        const linkD = document.createElement('a');
+        linkD.href = '#' + item.id;
+        linkD.textContent = item.label;
+        linkD.className = cls;
+        linkD.dataset.target = item.id;
+        desktopToc.appendChild(linkD);
+
+        const linkM = linkD.cloneNode(true);
+        linkM.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        mobileToc.appendChild(linkM);
+      });
+
+      // Mobile drawer controls
+      document.getElementById('mobile-toc-btn').addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+      document.getElementById('mobile-toc-close').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      document.getElementById('mobile-toc-backdrop').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+
+      // Scrollspy via IntersectionObserver
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll('.toc-link').forEach(a => {
+              a.classList.toggle('active', a.dataset.target === id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      tocItems.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) spyObserver.observe(el);
+      });
+
+      /* 4. REVEAL ANIMATION ON SCROLL */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      /* 5. HERO NEURAL NETWORK CANVAS */
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let nodes = [];
+      let mouse = { x: -999, y: -999 };
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        initNodes();
+      }
+
+      function initNodes() {
+        const count = Math.min(65, Math.floor((canvas.width * canvas.height) / 14000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2 + 1.5
+        }));
+      }
+
+      canvas.parentElement.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -999; mouse.y = -999;
+      });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+          if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+          // Mouse attraction/repulsion gentle effect
+          const dxm = n.x - mouse.x;
+          const dym = n.y - mouse.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.35 * (1 - distM / 140)})`;
+            ctx.lineWidth = 1.2;
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(129, 140, 248, ${0.25 * (1 - dist / 130)})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#a5b4fc';
+          ctx.fill();
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animateCanvas();
+
+      /* 6. AUDIO DIGEST (Web Speech API + Fallback) */
+      const digestChunks = [
+        'Раздел первый. Современная цифровая экономика превращает данные в главный актив, а Индустрия 4.0 и переход к децентрализованному Web 3.0 возвращают пользователям контроль над цифровой идентичностью.',
+        'Раздел второй. Искусственный интеллект и машинное обучение выступают мозгом Web 3.0: они управляют интеллектуальными смарт-контрактами, генерируют контент для метавселенных, обеспечивают семантическую паутину и аудит безопасности.',
+        'Раздел третий. В школах и университетах синергия VR-лабораторий, блокчейн-дипломов и адаптивных систем на базе ИИ решает проблему стандартизации обучения, создавая персональную траекторию и круглосуточного тьютора для каждого студента.',
+        'Заключение. ИИ освобождает преподавателей от рутинной проверки работ для творческого наставничества, формируя открытую и инклюзивную среду непрерывного образования будущего.'
+      ];
+
+      let currentChunk = 0;
+      let isPlaying = false;
+      let isPaused = false;
+      let playbackRate = 1;
+      let fallbackTimer = null;
+
+      const playBtn = document.getElementById('audio-play-btn');
+      const stopBtn = document.getElementById('audio-stop-btn');
+      const iconPlay = document.getElementById('audio-icon-play');
+      const iconPause = document.getElementById('audio-icon-pause');
+      const eqEl = document.getElementById('audio-equalizer');
+      const statusEl = document.getElementById('audio-status');
+      const counterEl = document.getElementById('audio-step-counter');
+      const audioBar = document.getElementById('audio-progress-bar');
+      const transcriptEl = document.getElementById('audio-transcript');
+
+      function updateAudioUI() {
+        iconPlay.classList.toggle('hidden', isPlaying && !isPaused);
+        iconPause.classList.toggle('hidden', !(isPlaying && !isPaused));
+        eqEl.classList.toggle('eq-playing', isPlaying && !isPaused);
+        counterEl.textContent = `${Math.min(currentChunk + (isPlaying ? 1 : 0), digestChunks.length)} / ${digestChunks.length}`;
+        audioBar.style.width = isPlaying ? `${((currentChunk + 1) / digestChunks.length) * 100}%` : '0%';
+      }
+
+      function playGentleTone() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const aCtx = new AudioCtx();
+          const osc = aCtx.createOscillator();
+          const gain = aCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, aCtx.currentTime);
+          gain.gain.setValueAtTime(0.03, aCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + 0.4);
+          osc.connect(gain);
+          gain.connect(aCtx.destination);
+          osc.start();
+          osc.stop(aCtx.currentTime + 0.4);
+        } catch (e) {}
+      }
+
+      function speakChunk(index) {
+        if (index >= digestChunks.length) {
+          stopAudio();
+          statusEl.textContent = 'Воспроизведение завершено';
+          return;
+        }
+        currentChunk = index;
+        transcriptEl.innerHTML = `<span class="text-cyan-300 font-semibold">Тезис ${index + 1}:</span> ${digestChunks[index]}`;
+        updateAudioUI();
+
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(digestChunks[index]);
+          utter.lang = 'ru-RU';
+          utter.rate = playbackRate;
+          utter.onend = () => {
+            if (isPlaying && !isPaused) speakChunk(index + 1);
+          };
+          utter.onerror = () => {
+            runFallbackTimer(index);
+          };
+          statusEl.textContent = `Озвучка тезиса ${index + 1} (${playbackRate}x)...`;
+          window.speechSynthesis.speak(utter);
+        } else {
+          runFallbackTimer(index);
+        }
+      }
+
+      function runFallbackTimer(index) {
+        statusEl.textContent = `Текстовый режим аудио-гида (${index + 1}/${digestChunks.length})`;
+        playGentleTone();
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => {
+          if (isPlaying && !isPaused) speakChunk(index + 1);
+        }, 5500 / playbackRate);
+      }
+
+      function stopAudio() {
+        isPlaying = false;
+        isPaused = false;
+        currentChunk = 0;
+        clearTimeout(fallbackTimer);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        statusEl.textContent = 'Готов к воспроизведению (Web Speech API, RU)';
+        transcriptEl.innerHTML = 'Нажмите <strong>Play</strong>, чтобы прослушать краткий голосовой обзор всех четырёх разделов исследования.';
+        updateAudioUI();
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          isPlaying = true;
+          isPaused = false;
+          speakChunk(0);
+        } else if (!isPaused) {
+          isPaused = true;
+          clearTimeout(fallbackTimer);
+          if ('speechSynthesis' in window) window.speechSynthesis.pause();
+          statusEl.textContent = 'Пауза';
+          updateAudioUI();
+        } else {
+          isPaused = false;
+          if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            statusEl.textContent = `Озвучка тезиса ${currentChunk + 1} (${playbackRate}x)...`;
+            updateAudioUI();
+          } else {
+            speakChunk(currentChunk);
+          }
+        }
+      });
+
+      stopBtn.addEventListener('click', stopAudio);
+
+      document.querySelectorAll('.audio-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playbackRate = parseFloat(btn.dataset.rate);
+          document.querySelectorAll('.audio-rate-btn').forEach(b => {
+            b.classList.remove('bg-brand-500', 'text-white');
+            b.classList.add('text-slate-300');
+          });
+          btn.classList.add('bg-brand-500', 'text-white');
+          btn.classList.remove('text-slate-300');
+          if (isPlaying && !isPaused) speakChunk(currentChunk);
+        });
+      });
+
+      /* 7. WEB 1.0 / 2.0 / 3.0 TABS */
+      document.querySelectorAll('.web-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.web-tab').forEach(t => {
+            t.classList.remove('active', 'text-brand-600', 'dark:text-brand-400', 'border-brand-600', 'dark:border-brand-400', 'bg-white', 'dark:bg-slate-900');
+            t.classList.add('text-slate-500', 'dark:text-slate-400', 'border-transparent');
+          });
+          tab.classList.add('active', 'text-brand-600', 'dark:text-brand-400', 'border-brand-600', 'dark:border-brand-400', 'bg-white', 'dark:bg-slate-900');
+          tab.classList.remove('text-slate-500', 'dark:text-slate-400', 'border-transparent');
+
+          document.querySelectorAll('.web-tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-' + target).classList.remove('hidden');
+        });
+      });
+
+      /* 8. SVG ARCHITECTURE INTERACTIVITY */
+      const svgInfoMap = {
+        core: '<strong class="text-brand-600 dark:text-brand-400">AI/ML как «мозг» Web 3.0:</strong> обрабатывает колоссальные объёмы распределённых данных, превращая децентрализованную инфраструктуру в адаптивную, самообучающуюся интеллектуальную среду.',
+        blockchain: '<strong class="text-indigo-600 dark:text-indigo-400">Блокчейн и dApps:</strong> децентрализованные приложения функционируют автономно и адаптируются к поведению пользователей без участия центрального администратора.',
+        contracts: '<strong class="text-purple-600 dark:text-purple-400">Intelligent Smart Contracts:</strong> выходят за рамки жёсткой логики «если-то», оценивают риски на основе сложных внешних данных и самообучаются.',
+        genai: '<strong class="text-cyan-600 dark:text-cyan-400">Генеративный ИИ и NPC:</strong> LLM и диффузионные модели создают 3D-объекты, текстуры, код и автономных персонажей с глубокими диалогами в метавселенных.',
+        semantic: '<strong class="text-emerald-600 dark:text-emerald-400">Семантическая паутина:</strong> NLP и онтологический инжиниринг позволяют машинам и интеллектуальным агентам понимать глубинный контекст и связи между понятиями.',
+        security: '<strong class="text-rose-600 dark:text-rose-400">Кибербезопасность и аудит:</strong> мониторинг миллионов блокчейн-транзакций в реальном времени, выявление фишинга и автоматический поиск уязвимостей в смарт-контрактах.'
+      };
+      const svgInfoBox = document.getElementById('svg-info-box');
+      document.querySelectorAll('.svg-node').forEach(node => {
+        const showInfo = () => {
+          const key = node.dataset.node;
+          if (svgInfoMap[key]) svgInfoBox.innerHTML = svgInfoMap[key];
+        };
+        node.addEventListener('mouseenter', showInfo);
+        node.addEventListener('click', showInfo);
+        node.addEventListener('focus', showInfo);
+      });
+
+      /* 9. INTERACTIVE EFFECTS CHART (Section 3.4) */
+      const chartData = {
+        web3: [
+          { label: 'Персонализация траектории (Adaptive AI)', val: 94, color: 'from-brand-500 to-purple-500' },
+          { label: 'Снижение рутинной нагрузки преподавателя', val: 82, color: 'from-cyan-500 to-brand-500' },
+          { label: 'Вовлечённость через VR/AR и Метавселенные', val: 88, color: 'from-purple-500 to-pink-500' },
+          { label: 'Скорость и надёжность верификации дипломов (NFT)', val: 98, color: 'from-emerald-500 to-cyan-500' }
+        ],
+        web2: [
+          { label: 'Персонализация траектории (Adaptive AI)', val: 28, color: 'from-slate-400 to-slate-500' },
+          { label: 'Снижение рутинной нагрузки преподавателя', val: 35, color: 'from-slate-400 to-slate-500' },
+          { label: 'Вовлечённость через VR/AR и Метавселенные', val: 42, color: 'from-slate-400 to-slate-500' },
+          { label: 'Скорость и надёжность верификации дипломов (NFT)', val: 30, color: 'from-slate-400 to-slate-500' }
+        ]
+      };
+
+      const chartContainer = document.getElementById('effects-chart');
+      function renderChart(mode) {
+        chartContainer.innerHTML = chartData[mode].map(item => `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+              <span>${item.label}</span>
+              <span class="font-bold text-slate-900 dark:text-white">${item.val}%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${item.color} transition-all duration-700" style="width: ${item.val}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderChart('web3');
+
+      document.querySelectorAll('.chart-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chart-mode-btn').forEach(b => {
+            b.classList.remove('bg-white', 'dark:bg-slate-700', 'text-brand-600', 'dark:text-brand-300', 'shadow-sm');
+            b.classList.add('text-slate-500', 'dark:text-slate-400');
+          });
+          btn.classList.add('bg-white', 'dark:bg-slate-700', 'text-brand-600', 'dark:text-brand-300', 'shadow-sm');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+          renderChart(btn.dataset.mode);
+        });
+      });
+
+      /* 10. ADAPTIVE LEARNING SIMULATOR */
+      const simProfiles = {
+        visual: {
+          title: '🎨 Траектория для «Визуала»',
+          format: 'Интерактивная 3D-схема + короткий видеоролик (3Blue1Brown)',
+          pace: 'Средний, с акцентом на графические метафоры',
+          advice: 'ИИ-тьютор заменяет длинные формулы на анимированный граф весов нейросети и предлагает интерактивно покрутить ползунки активации.'
+        },
+        practical: {
+          title: '⚙️ Траектория для «Практика»',
+          format: 'Интерактивная песочница с кодом на Python + мини-кейс',
+          pace: 'Ускоренный, обучение через решение задач',
+          advice: 'ИИ-тьютор сразу открывает задачу по классификации изображений, проверяет написанный код через NLP-анализатор и даёт подсказки по гиперпараметрам.'
+        },
+        lagging: {
+          title: '🧭 Траектория для «Отстающего по теме»',
+          format: 'Микро-уроки по 3 минуты + пошаговый диалог с ИИ-тьютором',
+          pace: 'Щадящий, с повторением базовых понятий',
+          advice: 'Предиктивная аналитика фиксирует риск отставания. ИИ разбивает тему на простые аналогии, задаёт наводящие вопросы без критики и уведомляет куратора.'
+        }
+      };
+
+      const simOutput = document.getElementById('sim-output');
+      function renderSim(profileKey) {
+        const p = simProfiles[profileKey];
+        simOutput.innerHTML = `
+          <div class="font-display font-bold text-base text-brand-600 dark:text-brand-400">${p.title}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+              <div class="text-slate-400 text-xs mb-0.5">Формат подачи</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${p.format}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+              <div class="text-slate-400 text-xs mb-0.5">Темп обучения</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${p.pace}</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+            <strong>Рекомендация ИИ-тьютора:</strong> ${p.advice}
+          </p>
+        `;
+      }
+      renderSim('visual');
+
+      document.querySelectorAll('.sim-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sim-btn').forEach(b => {
+            b.className = 'sim-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all';
+          });
+          btn.className = 'sim-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-md shadow-brand-600/20 transition-all';
+          renderSim(btn.dataset.profile);
+        });
+      });
+
+      /* 11. INTERACTIVE MINI-QUIZ */
+      const quizQuestions = [
+        {
+          q: '1. Какая формула точнее всего описывает парадигму Web 3.0?',
+          options: ['Read-Only (только чтение)', 'Read-Write (чтение и запись)', 'Read-Write-Own (чтение, запись и владение)'],
+          correct: 2,
+          explain: 'Web 3.0 возвращает пользователям право собственности на их данные и цифровые активы за счёт децентрализации.'
+        },
+        {
+          q: '2. Кто предложил концепцию Семантической паутины (Semantic Web) в 1999 году?',
+          options: ['Тим Бернерс-Ли', 'Алан Тьюринг', 'Виталик Бутерин'],
+          correct: 0,
+          explain: 'Создатель Всемирной паутины Тим Бернерс-Ли предложил сделать веб-данные понятными не только людям, но и машинам.'
+        },
+        {
+          q: '3. Какую фундаментальную проблему классической школы решает адаптивный ИИ?',
+          options: ['Нехватку бумажных учебников', 'Стандартизацию обучения («один размер подходит всем»)', 'Отсутствие видеоконференцсвязи'],
+          correct: 1,
+          explain: 'Адаптивные системы анализируют цифровой след каждого ученика и строят индивидуальную траекторию даже в классе из 30 человек.'
+        },
+        {
+          q: '4. Как технологии Web 3.0 решают проблему верификации дипломов?',
+          options: ['Хранением PDF-файлов на почте', 'Выпуском дипломов в виде NFT / записей в блокчейне', 'Переходом на устные экзамены'],
+          correct: 1,
+          explain: 'Запись в публичный блокчейн делает диплом защищённым от подделки и позволяет работодателю проверить его за секунду.'
+        }
+      ];
+
+      let score = 0;
+      const answeredSet = new Set();
+      const quizContainer = document.getElementById('quiz-container');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+
+      quizQuestions.forEach((item, qIdx) => {
+        const block = document.createElement('div');
+        block.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3';
+        block.innerHTML = `
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.q}</div>
+          <div class="grid grid-cols-1 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <button data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-colors">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-exp-${qIdx}" class="hidden text-xs sm:text-sm p-3 rounded-lg"></div>
+        `;
+        quizContainer.appendChild(block);
+      });
+
+      quizContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.quiz-opt');
+        if (!btn) return;
+        const qIdx = parseInt(btn.dataset.q, 10);
+        const oIdx = parseInt(btn.dataset.o, 10);
+        if (answeredSet.has(qIdx)) return;
+
+        answeredSet.add(qIdx);
+        const qObj = quizQuestions[qIdx];
+        const isCorrect = oIdx === qObj.correct;
+        if (isCorrect) score++;
+
+        const siblings = quizContainer.querySelectorAll(`.quiz-opt[data-q="${qIdx}"]`);
+        siblings.forEach((s, idx) => {
+          s.disabled = true;
+          if (idx === qObj.correct) {
+            s.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'text-emerald-800', 'dark:text-emerald-200', 'font-semibold');
+          } else if (idx === oIdx && !isCorrect) {
+            s.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40', 'text-rose-800', 'dark:text-rose-200');
+          }
+        });
+
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove('hidden');
+        expEl.className = isCorrect
+          ? 'text-xs sm:text-sm p-3 rounded-lg bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200'
+          : 'text-xs sm:text-sm p-3 rounded-lg bg-rose-100/70 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200';
+        expEl.innerHTML = `<strong>${isCorrect ? 'Верно!' : 'Неверно.'}</strong> ${qObj.explain}`;
+        scoreBadge.textContent = `Счёт: ${score} / ${quizQuestions.length}`;
+      });
+
+      /* 12. EXTERNAL RESOURCES WITH CATEGORY FILTER */
+      const resourcesData = [
+        { cat: 'research', tag: 'Исследование', title: 'UNESCO — Guidance for generative AI in education and research', desc: 'Глобальное руководство ЮНЕСКО по этичному и эффективному внедрению генеративного ИИ в школах и вузах.', url: 'https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research' },
+        { cat: 'research', tag: 'Исследование', title: 'Stanford HAI — AI Index Report', desc: 'Ежегодный аналитический отчёт Стэнфордского университета о состоянии и трендах искусственного интеллекта.', url: 'https://aiindex.stanford.edu/report/' },
+        { cat: 'research', tag: 'Исследование', title: 'World Economic Forum — The Role of AI in Education 4.0', desc: 'Доклад ВЭФ о трансформации образования 4.0 и роли ИИ в формировании навыков будущего.', url: 'https://www.weforum.org/publications/shaping-the-future-of-learning-the-role-of-ai-in-education-4-0/' },
+        { cat: 'articles', tag: 'Экспертная статья', title: 'W3C — Semantic Web Standards', desc: 'Официальная документация и стандарты Семантической паутины (RDF, OWL, SPARQL).', url: 'https://www.w3.org/standards/semanticweb/' },
+        { cat: 'articles', tag: 'Экспертная статья', title: 'MIT Technology Review — Artificial Intelligence', desc: 'Экспертная аналитика и обзоры прорывных технологий машинного обучения от MIT.', url: 'https://www.technologyreview.com/topic/artificial-intelligence/' },
+        { cat: 'articles', tag: 'Экспертная статья', title: 'Habr — Искусственный интеллект и EdTech', desc: 'Инженерные статьи, обзоры архитектур LLM и практический опыт внедрения ИИ в русскоязычном сообществе.', url: 'https://habr.com/ru/hubs/artificial_intelligence/' },
+        { cat: 'cases', tag: 'Практический кейс', title: 'Khan Academy — Khanmigo', desc: 'Персональный ИИ-тьютор на базе LLM, помогающий ученикам разбирать задачи и учителям готовить планы уроков.', url: 'https://www.khanmigo.ai/' },
+        { cat: 'cases', tag: 'Практический кейс', title: 'Duolingo Max', desc: 'Интеграция генеративного ИИ для интерактивных ролевых диалогов и объяснения грамматических ошибок.', url: 'https://blog.duolingo.com/duolingo-max/' },
+        { cat: 'cases', tag: 'Практический кейс', title: 'MIT Digital Credentials Consortium', desc: 'Международный консорциум университетов по выпуску и верификации цифровых дипломов на блокчейне.', url: 'https://digitalcredentials.mit.edu/' },
+        { cat: 'cases', tag: 'Практический кейс', title: 'Coursera Coach', desc: 'Интерактивный ИИ-помощник внутри массовой образовательной платформы для персонализации обучения.', url: 'https://www.coursera.org/' }
+      ];
+
+      const resGrid = document.getElementById('resources-grid');
+      function renderResources(filter) {
+        const filtered = filter === 'all' ? resourcesData : resourcesData.filter(r => r.cat === filter);
+        resGrid.innerHTML = filtered.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="group block p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm transition-all hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">${r.tag}</span>
+              <span class="text-slate-400 group-hover:text-brand-500 transition-colors text-sm">↗</span>
+            </div>
+            <h4 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mb-1.5">${r.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${r.desc}</p>
+          </a>
+        `).join('');
+      }
+      renderResources('all');
+
+      document.querySelectorAll('.res-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.res-filter-btn').forEach(b => {
+            b.className = 'res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors';
+          });
+          btn.className = 'res-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-colors';
+          renderResources(btn.dataset.filter);
+        });
+      });
+    });
+
+    /* Global helpers for inline onclick handlers */
+    function togglePillar(card) {
+      const detail = card.querySelector('.pillar-detail');
+      const arrow = card.querySelector('.pillar-arrow');
+      detail.classList.toggle('hidden');
+      arrow.style.transform = detail.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      body.classList.toggle('hidden');
+      icon.textContent = body.classList.contains('hidden') ? '+' : '−';
+    }
+  </script>
+</body>
+</html>
